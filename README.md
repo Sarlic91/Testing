@@ -32,3 +32,30 @@ kpackagetool6 --type KWin/WindowSwitcher --upgrade ./persona5-tabbox
 
 - Getestet als QML-basierter Switcher für Plasma 6.
 - Falls `kpackagetool6` fehlt: Paket `plasma-workspace`/`kwin` installieren (distributionsabhängig).
+
+## Wenn der Switcher nicht in den Einstellungen erscheint
+
+Manchmal cached KDE die Liste der Aufgabenumschalter. Dann:
+
+```bash
+kpackagetool6 --type KWin/WindowSwitcher --upgrade ./persona5-tabbox
+kwin_x11 --replace >/dev/null 2>&1 &
+```
+
+Für Wayland stattdessen einmal ab- und wieder anmelden (oder den Plasma-Desktop neu starten).
+
+## Diagnose: wird das Paket von KDE erkannt?
+
+Prüfen, ob der Switcher registriert ist:
+
+```bash
+kpackagetool6 --type KWin/WindowSwitcher --list | rg -i persona5
+```
+
+Wenn nichts angezeigt wird, ist fast immer die Paketstruktur schuld. In diesem Repo ist jetzt explizit gesetzt:
+
+- `KPackageStructure: "KWin/WindowSwitcher"` in `metadata.json`
+- `X-KPackage-Structure=KWin/WindowSwitcher` in `metadata.desktop`
+
+Danach erneut installieren/upgraden und KDE neu laden/anmelden.
+
