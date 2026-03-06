@@ -1,0 +1,19 @@
+{
+  "KPlugin": {
+    "Id": "org.kde.persona5tabbox",
+    "Name": "Persona 5 Style Task Switcher",
+    "Description": "Stylized Alt+Tab switcher with center highlight, side previews, dimmed background and infinite scrolling.",
+    "Version": "1.0.0",
+    "License": "GPL-3.0-or-later",
+    "Authors": [
+      {
+        "Name": "Codex"
+      }
+    ]
+  },
+  "X-Plasma-API": "declarativeappletscript",
+  "X-Plasma-MainScript": "ui/main.qml",
+  "X-KDE-ServiceTypes": [
+    "KWin/WindowSwitcher"
+  ]
+}
